@@ -21,6 +21,7 @@ A portfolio of Julia applications and numerical utilities for text analysis, mat
 | [minimum-distance-line-fit](minimum-distance-line-fit/) | Minimum-distance line fit / 最小垂直距离直线拟合 | Piecewise orientation search / 分段方向搜索 |
 | [grayscale-image-analysis](grayscale-image-analysis/) | Grayscale image analysis / 灰度图像分析 | RGB conversion and eight-bin histogram / RGB 转灰度与八级直方图 |
 | [market-trend-analysis](market-trend-analysis/) | Market trend analysis / 市场趋势分析 | Polynomial regression, residuals, and cautious extrapolation / 多项式拟合、残差与审慎外推 |
+| [mnist-decision-tree](mnist-decision-tree/) | MNIST decision tree / MNIST 决策树分类 | Hand-crafted image features and CART / 自定义图像特征与 CART 分类 |
 | [data](data/) | Text corpora / 文本语料 | Edition provenance and checksums / 版本来源与校验和 |
 | [docs](docs/) | Technical notes / 技术说明 | Environment, algorithms, and validation / 环境、算法与验证 |
 
@@ -39,3 +40,4 @@ julia test/runtests.jl
 测试覆盖数值处理、文本分析、矩阵边界、交互输入、牌堆与随机模拟，以及函数应用、图像像素处理和市场数据拟合。
 
 The suite covers numeric processing, text analysis, matrix boundaries, interactive input, card and random simulations, function-focused applications, image-pixel processing, and market-data fitting.
+

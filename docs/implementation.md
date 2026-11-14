@@ -51,3 +51,10 @@ The prime tool bounds trial division by the integer square root. The narcissisti
 灰度图像项目验证原始 RGB 字节长度后再重排通道，按亮度权重生成 8 位灰度矩阵，并用八个等宽区间统计像素。市场趋势项目从两列 CSV 读取观测值，将交易日序号缩放后构造范德蒙矩阵，通过最小二乘求多项式系数，并计算 RMSE、R² 和残差。预测曲线被明确标为短样本上的演示性外推。两个绘图项目使用 TyPlot，不依赖持久切换工作目录。
 
 The grayscale-image project validates the raw RGB byte count before reshaping channels, computes 8-bit luminance values, and counts pixels in eight equal-width bins. The market-trend project reads observations from a two-column CSV, scales session indices, builds a Vandermonde matrix, solves for least-squares polynomial coefficients, and computes RMSE, R², and residuals. Its extrapolation is explicitly presented as an illustration from a short sample. Both plotting projects use TyPlot and avoid changing the persistent working directory.
+
+## MNIST classification / MNIST 分类
+
+MNIST 分类器将 28 × 28 灰度图像压缩为 54 项特征：7 × 7 分块均值、墨量、二维重心和横纵对称性。CART 实现通过基尼不纯度评估分裂，并只在训练集计算各特征的分位数阈值，以减少候选分裂数量。固定随机种子使 70:30 划分可复现；数据文件按脚本所在项目目录定位，程序入口受主脚本判断保护。
+
+The MNIST classifier maps each 28 × 28 grayscale image to 54 features: 7 × 7 block means, ink density, two centroid coordinates, and horizontal and vertical symmetry. Its CART implementation scores splits with Gini impurity and computes quantile thresholds from the training set only to reduce candidate splits. A fixed seed makes the 70:30 split repeatable; data paths are resolved relative to the project, and the entry point is guarded against execution during inclusion.
+
