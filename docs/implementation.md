@@ -45,3 +45,9 @@ Filenames describe behavior rather than sequence numbers. Interactive entry poin
 素数工具使用试除法并将因子搜索限制到整数平方根；水仙花数程序把数位分解与立方和判定拆成可复用函数；降序选择排序返回新数组以保留输入。表达式计算器把正则解析与运算符函数字典结合。最小距离直线拟合枚举点投影顺序变化的方向区间，在每段内比较解析驻点与边界，从而覆盖全局最优方向，也支持竖直线。
 
 The prime tool bounds trial division by the integer square root. The narcissistic-number example separates digit decomposition from the cube-sum check. Selection sort returns a new array and preserves its input. The expression calculator combines regex parsing with an operator-to-function dictionary. The minimum-distance line fit partitions orientations where point-projection order changes, then compares analytical stationary points and interval boundaries to cover the global optimum, including vertical lines.
+
+## Plotting and data visualization / 绘图与数据可视化
+
+灰度图像项目验证原始 RGB 字节长度后再重排通道，按亮度权重生成 8 位灰度矩阵，并用八个等宽区间统计像素。市场趋势项目从两列 CSV 读取观测值，将交易日序号缩放后构造范德蒙矩阵，通过最小二乘求多项式系数，并计算 RMSE、R² 和残差。预测曲线被明确标为短样本上的演示性外推。两个绘图项目使用 TyPlot，不依赖持久切换工作目录。
+
+The grayscale-image project validates the raw RGB byte count before reshaping channels, computes 8-bit luminance values, and counts pixels in eight equal-width bins. The market-trend project reads observations from a two-column CSV, scales session indices, builds a Vandermonde matrix, solves for least-squares polynomial coefficients, and computes RMSE, R², and residuals. Its extrapolation is explicitly presented as an illustration from a short sample. Both plotting projects use TyPlot and avoid changing the persistent working directory.

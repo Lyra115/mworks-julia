@@ -15,6 +15,12 @@ end
 module LineFit
 include(joinpath(@__DIR__, "..", "minimum-distance-line-fit", "minimum_distance_line.jl"))
 end
+module ImageAnalysis
+include(joinpath(@__DIR__, "..", "grayscale-image-analysis", "grayscale_image_analysis.jl"))
+end
+module MarketTrend
+include(joinpath(@__DIR__, "..", "market-trend-analysis", "market_trend_analysis.jl"))
+end
 
 module MatrixTools
 include(joinpath(@__DIR__, "..", "matrix-processing", "column_normalization.jl"))
@@ -199,4 +205,37 @@ end
     end for theta in range(0, π; length=2_001))
     @test robust_fit.total_distance <= sampled_best + 1e-6
     @test_throws ArgumentError LineFit.best_fit_line([])
+end
+
+@testset "Grayscale image analysis" begin
+    mktemp() do path, io
+        write(io, UInt8[255, 0, 0, 0, 255, 0])
+        close(io)
+        gray = ImageAnalysis.to_gray255(path; width=2, height=1)
+        @test size(gray) == (2, 1)
+        @test vec(gray) == [76, 150]
+    end
+    @test ImageAnalysis.histogram8([0, 31, 32, 255]) == [2, 1, 0, 0, 0, 0, 0, 1]
+    @test_throws ArgumentError ImageAnalysis.histogram8([-1])
+    @test_throws ArgumentError ImageAnalysis.to_gray255("missing.rgb"; width=1, height=1)
+    sample_image = joinpath(@__DIR__, "..", "grayscale-image-analysis", "sample_image.rgb")
+    sample_gray = ImageAnalysis.to_gray255(sample_image)
+    @test size(sample_gray) == (1206, 787)
+    @test sum(ImageAnalysis.histogram8(sample_gray)) == 1206 * 787
+end
+
+@testset "Market trend analysis" begin
+    sample_path = joinpath(@__DIR__, "..", "market-trend-analysis",
+                           "sse_composite_20260826_20260924.csv")
+    dates, closes = MarketTrend.read_prices(sample_path)
+    @test length(dates) == length(closes) == 22
+    @test first(dates) == "2026-08-26"
+    @test last(dates) == "2026-09-24"
+    @test all(isfinite, closes)
+
+    coefficients = MarketTrend.fit_polynomial([0.0, 0.5, 1.0], [1.0, 3.0, 5.0], 1)
+    @test coefficients ≈ [1.0, 4.0]
+    @test MarketTrend.polynomial_value(coefficients, 0.75) ≈ 4.0
+    @test MarketTrend.fit_metrics([1.0, 3.0, 5.0], [1.0, 3.0, 5.0]) == (0.0, 1.0)
+    @test_throws ArgumentError MarketTrend.fit_polynomial([0.0], [1.0], 1)
 end

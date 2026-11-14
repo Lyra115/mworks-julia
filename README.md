@@ -1,8 +1,8 @@
 # MWORKS Julia Projects
 
-面向实际编程场景的 Julia 控制台应用与数值工具，涵盖文本分析、矩阵处理、数值计算、交互式游戏和算法模拟。项目说明提供中英文双版，代码使用 Julia Base 与标准库。
+面向实际编程场景的 Julia 应用与数值工具，涵盖文本分析、矩阵处理、数据可视化、数值计算、交互式游戏和算法模拟。项目说明提供中英文双版，代码使用 Julia Base、标准库及 MWORKS.Syslab 的 TyPlot。
 
-A portfolio of Julia console applications and numerical utilities for text analysis, matrix processing, numerical computing, interactive games, and algorithmic simulations. Project guides are bilingual and the code uses Julia Base and standard libraries.
+A portfolio of Julia applications and numerical utilities for text analysis, matrix processing, data visualization, numerical computing, interactive games, and algorithmic simulations. Project guides are bilingual; code uses Julia Base, standard libraries, and TyPlot from MWORKS.Syslab.
 
 ## Projects / 项目
 
@@ -19,14 +19,16 @@ A portfolio of Julia console applications and numerical utilities for text analy
 | [descending-selection-sort](descending-selection-sort/) | Descending selection sort / 降序选择排序 | Selection sort and copy semantics / 选择排序与复制语义 |
 | [expression-calculator](expression-calculator/) | Expression calculator / 表达式计算器 | Regex parsing and function dispatch / 正则解析与函数分派 |
 | [minimum-distance-line-fit](minimum-distance-line-fit/) | Minimum-distance line fit / 最小垂直距离直线拟合 | Piecewise orientation search / 分段方向搜索 |
+| [grayscale-image-analysis](grayscale-image-analysis/) | Grayscale image analysis / 灰度图像分析 | RGB conversion and eight-bin histogram / RGB 转灰度与八级直方图 |
+| [market-trend-analysis](market-trend-analysis/) | Market trend analysis / 市场趋势分析 | Polynomial regression, residuals, and cautious extrapolation / 多项式拟合、残差与审慎外推 |
 | [data](data/) | Text corpora / 文本语料 | Edition provenance and checksums / 版本来源与校验和 |
 | [docs](docs/) | Technical notes / 技术说明 | Environment, algorithms, and validation / 环境、算法与验证 |
 
 ## Run / 运行
 
-在仓库根目录运行各项目 README 中的命令。使用 Julia 1.10 或兼容的 MWORKS.Syslab 运行时，无需安装额外依赖。
+在仓库根目录运行各项目 README 中的命令。基础项目可使用 Julia 1.10；绘图项目需在提供 TyPlot 的 MWORKS.Syslab 环境中运行，不需另装绘图包。
 
-Run the commands listed in each project README from the repository root. Use Julia 1.10 or a compatible MWORKS.Syslab runtime; no additional dependencies are required.
+Run the commands listed in each project README from the repository root. Core projects use Julia 1.10; plotting projects require MWORKS.Syslab, which provides TyPlot without a separate plotting-package installation.
 
 ## Verification / 验证
 
@@ -34,6 +36,6 @@ Run the commands listed in each project README from the repository root. Use Jul
 julia test/runtests.jl
 ```
 
-测试覆盖数值处理、文本分析、矩阵边界、交互输入、牌堆与随机模拟，以及五个函数应用的边界和结果。
+测试覆盖数值处理、文本分析、矩阵边界、交互输入、牌堆与随机模拟，以及函数应用、图像像素处理和市场数据拟合。
 
-The suite covers numeric processing, text analysis, matrix boundaries, interactive input, card and random simulations, and the edge cases and results of the five function-focused projects.
+The suite covers numeric processing, text analysis, matrix boundaries, interactive input, card and random simulations, function-focused applications, image-pixel processing, and market-data fitting.

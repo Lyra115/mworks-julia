@@ -1,6 +1,6 @@
 # Validation Results / 验证结果
 
-截至 2026-10-27，本地使用 MWORKS.Syslab Julia 1.10.10 完成验证。
+截至 2026-11-14，本地使用 MWORKS.Syslab Julia 1.10.10 完成验证。
 
 Validation was completed locally on 2026-10-27 with MWORKS.Syslab Julia 1.10.10.
 
@@ -40,3 +40,7 @@ Checks cover the documented finite numeric inputs, matrix boundaries, and select
 新增五个测试集覆盖素数边界、水仙花数全集、选择排序输入不变性、计算器格式与除零，以及最小距离直线拟合的共线点、竖直点集、离群点和密集方向扫描对照。Julia 1.10.10 上 13 组测试、87 项断言全部通过。
 
 Five new test sets cover prime boundaries, the complete three-digit narcissistic-number set, selection-sort input preservation, calculator syntax and division by zero, and line-fit behavior for collinear points, vertical data, an outlier, and a dense orientation-scan comparison. All 87 assertions across 13 test sets passed on Julia 1.10.10.
+
+新增两个测试集覆盖 RGB 字节数校验、灰度像素转换、八级边界计数、CSV 日期与收盘价读取、多项式系数、函数取值和拟合指标。完整运行测试后，15 组测试中的 102 项断言全部通过。两个绘图入口均使用 TyPlot 并在 MWORKS.Syslab 中运行；示例 RGB 图像生成 949,122 个灰度像素，八个区间计数总和与像素数一致。
+
+Two additional test sets cover RGB byte-count validation, grayscale conversion, histogram-bin boundaries, CSV date and close parsing, polynomial coefficients and evaluation, and fit metrics. All 102 assertions across 15 test sets passed. Both plotting entry points use TyPlot and ran in MWORKS.Syslab; the sample RGB image produced 949,122 grayscale pixels, and the eight histogram bins sum to that pixel count.
