@@ -1,14 +1,14 @@
 # Validation Results / 验证结果
 
-截至 2026-11-14，本地使用 MWORKS.Syslab Julia 1.10.10 完成验证。
+以下为仓库中既有的 MWORKS.Syslab Julia 1.10.10 本地验证记录；早期测试集后来逐步扩充。该记录不是本次文档更新中新执行的测试。
 
-Validation was completed locally on 2026-10-27 with MWORKS.Syslab Julia 1.10.10.
+These are existing local validation records from MWORKS.Syslab Julia 1.10.10; early coverage was later expanded. The documentation update did not rerun the tests.
 
-## Automated tests / 自动化测试
+## Earlier automated tests / 早期自动化测试
 
-`julia test/runtests.jl` runs thirteen test sets with **87 passing assertions**. Coverage includes matrix boundaries and mutation, text processing, input validation, numeric representations, card dealing, random game simulation, primality, digit-power numbers, selection sort, expression parsing, and minimum-distance line fitting.
+An earlier recorded run of `julia test/runtests.jl` included thirteen test sets with **87 passing assertions**. Coverage includes matrix boundaries and mutation, text processing, input validation, numeric representations, card dealing, random game simulation, primality, digit-power numbers, selection sort, expression parsing, and minimum-distance line fitting.
 
-运行 `julia test/runtests.jl` 共执行十三组测试、**87 项断言全部通过**。覆盖矩阵边界与修改行为、文本处理、输入校验、数值表示、扑克牌发牌、随机游戏模拟、素数、水仙花数、选择排序、表达式解析及最小距离直线拟合。
+早期一次运行 `julia test/runtests.jl` 共执行十三组测试、**87 项断言全部通过**。覆盖矩阵边界与修改行为、文本处理、输入校验、数值表示、扑克牌发牌、随机游戏模拟、素数、水仙花数、选择排序、表达式解析及最小距离直线拟合。
 
 ## Script checks / 脚本运行
 
