@@ -1,8 +1,8 @@
 # Environment and Execution / 环境与运行
 
-本地验证使用 Windows、MWORKS.Syslab 2026b（26.6.1.8422）及其 Julia 1.10.10 运行时。项目依赖 Julia Base 与标准库 `Random`、`Printf` 和 `Test`，无需安装额外包。
+本地验证使用 Windows、MWORKS.Syslab 2026b（26.6.1.8422）及其 Julia 1.10.10 运行时。基础控制台项目依赖 Julia Base 和标准库（如 `Random`、`Printf`、`Test`）。绘图项目需要 Syslab 提供的 `TyPlot`，优化项目需要 `TyOptimization` 与 `TyMath`；CNN 使用 Flux 0.14。具体依赖以各项目 README 为准。
 
-Local verification uses Windows, MWORKS.Syslab 2026b (26.6.1.8422), and its Julia 1.10.10 runtime. The projects use Julia Base and the standard libraries `Random`, `Printf`, and `Test`; no additional packages are required.
+Local verification uses Windows, MWORKS.Syslab 2026b (26.6.1.8422), and its Julia 1.10.10 runtime. Core console projects use Julia Base and standard libraries such as `Random`, `Printf`, and `Test`. Plotting needs Syslab's `TyPlot`; optimization needs `TyOptimization` and `TyMath`; the CNN uses Flux 0.14. See each project guide for its dependencies.
 
 在 Syslab 中打开并运行脚本。需要通过 `include` 使用函数时，交互程序可在包含脚本后显式调用 `main()`。由于多个交互应用可能定义同名入口，请分别在独立会话或模块中运行。
 
